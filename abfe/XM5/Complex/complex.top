@@ -1,0 +1,76 @@
+;
+;	File 'topol.top' was generated
+;	By user: user (1000)
+;	On host: user
+;	At date: Fri May  9 15:43:08 2025
+;
+;	This is a standalone topology file
+;
+;	Created by:
+;	                    :-) GROMACS - gmx pdb2gmx, 2020.5 (-:
+;	
+;	Executable:   /usr/local/gromacs/bin/gmx
+;	Data prefix:  /usr/local/gromacs
+;	Working dir:  /home/user/Desktop/PDE3/1SO2-7EG1_XM5
+;	Command line:
+;	  gmx pdb2gmx -f clear.pdb -o 3HTB_processed.gro -ter -ignh -missing
+;	Force field was read from current directory or a relative path - path added.
+;
+
+; Include forcefield parameters
+#include "./charmm36-jul2022.ff/forcefield.itp"
+
+; Include ligand parameters
+#include "jz4.prm"
+
+
+; Include chain topologies
+#include "topol_Protein_chain_A.itp"
+#include "topol_Ion_chain_A2.itp"
+
+; Include water topology
+#include "./charmm36-jul2022.ff/tip3p.itp"
+
+
+; Include ligand topology
+#include "jz4.itp"
+
+
+
+#ifdef POSRES_WATER
+; Position restraint for each water oxygen
+[ position_restraints ]
+;  i funct       fcx        fcy        fcz
+   1    1       1000       1000       1000
+#endif
+
+; Include topology for ions
+#include "./charmm36-jul2022.ff/ions.itp"
+
+[ system ]
+; Name
+Protein in water
+
+[ molecules ]
+; Compound        #mols
+Protein_chain_A     1
+Ion_chain_A2        1
+JZ4		     1
+SOL         21601
+NA               8
+
+
+
+[ intermolecular_interactions ]
+[ bonds ]
+;    ai   aj    type  bA         kA       bB    kB
+  6018  5193    6     1.188      0.0    1.188   4184.00
+[ angles ]
+;   ai    aj    ak    type    thA      fcA      thB       fcB
+  6019  6018  5193       1   37.189    0.0   37.189     41.84
+  6018  5193  5208       1   86.476    0.0   86.476     41.84
+[ dihedrals ]
+;   ai    aj    ak    al  type    phiA      fcA    phiB      fcB
+  6020  6019  6018  5193     2     7.605    0.0     7.605    41.84
+  6019  6018  5193  5208     2    -53.621    0.0    -53.621    41.84
+  6018  5193  5208  5210     2    150.748    0.0    150.748    41.84
